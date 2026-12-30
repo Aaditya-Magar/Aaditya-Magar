@@ -110,6 +110,8 @@ const add = (id, alt, width = 100, url = '') => cards.push({ id, alt, width, url
 add('header', config.name + ' · ' + config.role + ' · ' + config.location)
 add('portfolio', 'Visit my portfolio at ' + config.portfolio, 100, config.portfolio)
 add('about', config.about.map((row) => row.join(' — ')).join('. '))
+Object.entries(config.links).forEach(([label, url], i) => add('link-' + i, label, 23, url))
+add('stack', Object.keys(config.stack).join(', '))
 add(
   'projects',
   'Selected projects · Browse all repositories',
@@ -117,7 +119,6 @@ add(
   `https://github.com/${config.username}?tab=repositories`,
 )
 config.projects.forEach((p, i) => add('project-' + i, p.name + ' — ' + p.lines.join(' '), 49, p.url))
-add('stack', Object.keys(config.stack).join(', '))
 add(
   'stats',
   Object.entries(stats)
@@ -131,7 +132,6 @@ add(
   49,
 )
 add('streak', total + ' contributions over the past year, animated as a snake')
-Object.entries(config.links).forEach(([label, url], i) => add('link-' + i, label, 23, url))
 add('footer', 'git push origin main — Everything up-to-date')
 
 for (const [theme, [bg, border, ink, muted, empty, low, mid, red, accent]] of Object.entries(themes)) {
