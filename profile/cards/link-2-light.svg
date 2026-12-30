@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 102" width="300" height="102">
+<title>X</title>
+<style>@font-face{font-family:Mono;src:url(data:font/woff2;base64,d09GMgABAAAAAAJ8ABAAAAAABaQAAAIiAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbHhwoBmA/U1RBVEwANBEIClhmCwYAATYCJAMGBCAFhEYHIAwHG5QEERWcI8h+HmRu6JtVbtO5jL9YiClUTd/du6kRPL8O/ufc3ScgQUgQE0OB0CCESH0okRsAnWz7wPhobkgKXJx4gyWepJJfN7+JGuwMNNHvMJEQAwkLPMwC+TGgkW9AH01wAkMezjW94TevcjjkkhxLciFQHhCglFX/TgwaMmqs0nIoCih4Sy2lt1WXzlqxXEXo7OdpYrqnBGlTmoiRPvGYrkP0I1EGQADAiAF4ZKKJ2b//P5f9G+0bi+OfXpFaprc0VkIIpSVUl9BcWr1g4YrAohWzlkYlobpcJqSoDAIJomS6R5pI+h4SMlSXCVSXa4xcLjCxKDDd4nSAEEWhEkggR6A2mgByQNQuN2VyuXEHj9bYf7zehHITJ5Udf+hCzT1Hao+tr78/51Pa/eu2za+7p7bh/kxrtsy3u0SPHr/tXgAIpC55Wrbh6oz1+q10ln2Hd09PHIJ3bx///FevYpP2ZP9SUgLBfy5NLMh/SxcEfS7SRJPVF0h2Ku2akgIAZBLK2SQTeRncC4FQ31dIKnqJTC+HkKO1L1FC3Y8oqa0hBeU1REml1UQl5ZV1lfG3GI0FLY8dzRNOMBd/mURxd5IdaWhStlcs0X7JqM9p85NNm2AJgRP4/tyCqMAMNhWeSEgvUz8xPWA1NxcDBJ6tA59Ywuav9GgwlbyDfd/F2LSgxV1XtTvXjZIu7pnDsXAJo+5dr6+pXiGDhRDfimLtpXwrAAAA)}text{font-family:Mono,monospace}
+g.noise{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  g[class]{transform-box:fill-box;transform-origin:center;animation:pop 12s infinite both}
+  g.flip{animation-name:flip}
+  g.drop{animation-name:drop}
+  g.shine{animation-name:shine}
+  g.noise{animation-name:noise}
+}
+@keyframes pop{0%,100%{opacity:0;transform:scale(.3)}3%,94%{opacity:1;transform:scale(1)}}
+@keyframes flip{0%,100%{opacity:0;transform:scaleX(0)}4%,94%{opacity:1;transform:scaleX(1)}}
+@keyframes drop{0%,100%{opacity:0;transform:translateY(-42px)}4%,94%{opacity:1;transform:translateY(0)}}
+@keyframes shine{0%,100%{opacity:0}5%,94%{opacity:1}9%{filter:brightness(1.8)}14%{filter:brightness(1)}}
+@keyframes noise{0%,5%,100%{opacity:1}10%,95%{opacity:0}}
+</style>
+<rect x="1" y="1" width="298" height="100" rx="24" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
+<g class="flip" style="animation-delay:240ms"><path transform="translate(111 32) scale(1.5833333333333333)" fill="#1E0B0C" stroke="none" stroke-width="2" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/><text x="167" y="61" font-size="30" fill="#1E0B0C" text-anchor="start">X</text></g></svg>

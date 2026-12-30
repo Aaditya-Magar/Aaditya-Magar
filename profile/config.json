@@ -1,0 +1,66 @@
+{
+  "username": "Aaditya-Magar",
+  "name": "Aditya",
+  "role": "Web & Android developer",
+  "location": "Karad, India",
+  "about": [
+    ["Nov 24, 2026", "Set a daily limit for Shorts in Scrollbound"],
+    ["Nov 24, 2026", "Brought Stockfish into the browser"],
+    ["Aug 19, 2026", "Mapped a finger pinch to a mouse click"],
+    ["Jan 02, 2026", "Joined GitHub"]
+  ],
+  "stack": {
+    "TypeScript": "typescript",
+    "JavaScript": "javascript",
+    "React": "react",
+    "Next.js": "nextdotjs",
+    "Vite": "vite",
+    "HTML": "html5",
+    "CSS": "css",
+    "Electron": "electron",
+    "Kotlin": "kotlin",
+    "Android": "android",
+    "Python": "python",
+    "OpenCV": "opencv",
+    "MediaPipe": "mediapipe",
+    "Git": "git",
+    "Linux": "linux",
+    "Vercel": "vercel"
+  },
+  "projects": [
+    {
+      "name": "Scrollbound",
+      "url": "https://github.com/Aaditya-Magar/scrollbound",
+      "lines": ["Count YouTube Shorts on your phone", "and feel a buzz at your daily cap."],
+      "language": "Kotlin",
+      "tags": ["Android", "Offline"]
+    },
+    {
+      "name": "MysteriousChess",
+      "url": "https://github.com/Aaditya-Magar/Chess_Analysis_Website",
+      "lines": ["Replay a game move by move with", "Stockfish running in your browser."],
+      "language": "TypeScript",
+      "tags": ["Next.js", "PGN"]
+    },
+    {
+      "name": "HandGesture PC Control",
+      "url": "https://github.com/Aaditya-Magar/HandGesture-PC-Control",
+      "lines": ["Move the cursor with your finger", "and pinch to click on your PC."],
+      "language": "Python",
+      "tags": ["MediaPipe", "OpenCV"]
+    },
+    {
+      "name": "SimpleHabits",
+      "url": "https://github.com/Aaditya-Magar/SimpleHabitsTracker",
+      "lines": ["Track habits and keep an encrypted", "journal on your own device."],
+      "language": "TypeScript",
+      "tags": ["React", "Electron"]
+    }
+  ],
+  "links": {
+    "GitHub": "https://github.com/Aaditya-Magar",
+    "LinkedIn": "https://www.linkedin.com/in/aaditya-magar-b45909333/",
+    "X": "https://x.com/adityamagar__",
+    "Email": "mailto:aadityamagar1729@gmail.com"
+  }
+}
