@@ -29,12 +29,13 @@ const font = await readFile(
 )
 const avatar = sharp('profile/avatar.jpg')
 const { width, height } = await avatar.metadata()
-const side = Math.round(Math.min(width, height) * 0.72)
+const side = Math.round(Math.min(width, height) * 0.62)
 const portrait = await avatar
-  .extract({ left: Math.floor((width - side) / 2), top: 0, width: side, height: side })
-  .resize(40, 40)
+  .extract({ left: Math.round(width * 0.51 - side / 2), top: 0, width: side, height: side })
+  .resize(360, 360)
   .greyscale()
-  .raw()
+  .sharpen({ sigma: 1.2 })
+  .jpeg({ quality: 94 })
   .toBuffer()
 await mkdir('profile/cards', { recursive: true })
 
@@ -64,7 +65,7 @@ const themes = {
 }
 const colors = {
   TypeScript: '#3178c6',
-  Python: '#4584b6',
+  Python: '#18aa89',
   Kotlin: '#dc54aa',
   JavaScript: '#e3b700',
   CSS: '#8e66ca',
@@ -78,26 +79,41 @@ const block = (x, y, w, h, color, r = 3) =>
 const square = (x, y, size, color) => block(x, y, size, size, color, Math.min(4, size / 5))
 const anim = (body, delay = 0, type = 'pop') =>
   `<g class="${type}" style="animation-delay:${Math.round(delay)}ms">${body}</g>`
+const projectIcons = {
+  play: ['0100000', '0110000', '0111100', '0111111', '0111100', '0110000', '0100000'],
+  rook: ['1101011', '1111111', '0111110', '0011100', '0011100', '0111110', '1111111'],
+  cursor: ['1000000', '1100000', '1110000', '1111000', '1111100', '1011000', '0001100'],
+  check: ['0000000', '0000001', '0000011', '1000110', '1101100', '0111000', '0010000'],
+}
 const css = `
-g.noise{opacity:0}
+g.noise,g.tiles{opacity:0}
 @media (prefers-reduced-motion:no-preference){
   g[class]{transform-box:fill-box;transform-origin:center;animation:pop 12s infinite both}
   g.flip{animation-name:flip}
   g.drop{animation-name:drop}
   g.shine{animation-name:shine}
   g.noise{animation-name:noise}
+  g.tiles{animation-name:tiles}
 }
 @keyframes pop{0%,100%{opacity:0;transform:scale(.3)}3%,94%{opacity:1;transform:scale(1)}}
 @keyframes flip{0%,100%{opacity:0;transform:scaleX(0)}4%,94%{opacity:1;transform:scaleX(1)}}
 @keyframes drop{0%,100%{opacity:0;transform:translateY(-42px)}4%,94%{opacity:1;transform:translateY(0)}}
 @keyframes shine{0%,100%{opacity:0}5%,94%{opacity:1}9%{filter:brightness(1.8)}14%{filter:brightness(1)}}
 @keyframes noise{0%,5%,100%{opacity:1}10%,95%{opacity:0}}
+@keyframes tiles{0%,100%{opacity:.68}5%,96%{opacity:0}}
 `
 
 const cards = []
 const add = (id, alt, width = 100, url = '') => cards.push({ id, alt, width, url })
 add('header', config.name + ' · ' + config.role + ' · ' + config.location)
 add('about', config.about.map((row) => row.join(' — ')).join('. '))
+add(
+  'projects',
+  'Selected projects · Browse all repositories',
+  100,
+  `https://github.com/${config.username}?tab=repositories`,
+)
+config.projects.forEach((p, i) => add('project-' + i, p.name + ' — ' + p.lines.join(' '), 49, p.url))
 add('stack', Object.keys(config.stack).join(', '))
 add(
   'stats',
@@ -112,8 +128,6 @@ add(
   49,
 )
 add('streak', total + ' contributions over the past year')
-add('projects', 'Selected projects')
-config.projects.forEach((p, i) => add('project-' + i, p.name + ' — ' + p.lines.join(' '), 49, p.url))
 Object.entries(config.links).forEach(([label, url], i) => add('link-' + i, label, 23, url))
 add('footer', 'git push origin main — Everything up-to-date')
 
@@ -139,18 +153,35 @@ ${body}</svg>\n`
     await writeFile(`profile/cards/${id}-${theme}.svg`, svg)
   }
 
-  const shades = dark
-    ? [empty, low, mid, red, '#fa484c', '#ff9182', '#ffe0d0']
-    : ['#49090c', '#810b11', '#be161a', red, '#ff7264', '#ffa99a', empty]
-  let header = ''
-  const diagonals = Array(79).fill('')
-  for (const [i, value] of portrait.entries()) {
-    const x = i % 40,
-      y = Math.floor(i / 40)
-    const level = Math.min(6, Math.floor((value / 255) ** (dark ? 0.5 : 0.66) * 7))
-    diagonals[x + y] += square(31 + x * 9, 31 + y * 9, 8, shades[level])
+  // Keep facial detail between sweeps by tinting the full crop under a fine grid.
+  let header = `<defs>
+    <filter id="tint" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.04 0.35 0.75 0.98 1 1"/>
+        <feFuncG type="table" tableValues="0.02 0.08 0.19 0.40 0.71 0.96"/>
+        <feFuncB type="table" tableValues="0.03 0.11 0.20 0.36 0.61 0.87"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="grid" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6V0H6" fill="none" stroke="#190407" stroke-width="1.4" opacity=".42"/>
+    </pattern>
+    <linearGradient id="edge">
+      <stop stop-color="#180709" stop-opacity=".95"/>
+      <stop offset=".2" stop-color="#180709" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="crop"><rect width="360" height="360" rx="16"/></clipPath>
+  </defs>
+  <g transform="translate(30 30)" clip-path="url(#crop)">
+    <image width="360" height="360" href="data:image/jpeg;base64,${portrait.toString('base64')}" filter="url(#tint)"/>
+    <rect width="360" height="360" fill="url(#edge)"/>
+    <rect width="360" height="360" fill="url(#grid)"/>`
+  const diagonals = Array(39).fill('')
+  for (let y = 0; y < 20; y++) {
+    for (let x = 0; x < 20; x++) {
+      diagonals[x + y] += square(x * 18, y * 18, 17, (x * 3 + y) % 5 ? bg : mid)
+    }
   }
-  header += diagonals.map((cells, i) => anim(cells, i * 12)).join('')
+  header += diagonals.map((cells, i) => anim(cells, i * 27, 'tiles')).join('') + '</g>'
   const letters = {
     A: [14, 17, 17, 31, 17, 17, 17],
     D: [30, 17, 17, 17, 17, 17, 30],
@@ -192,7 +223,9 @@ ${body}</svg>\n`
   header +=
     text(439, 59, '@' + config.username, 27, muted) +
     text(439, 319, config.role, 39) +
-    text(439, 372, config.location, 29, muted)
+    `<path transform="translate(439 348)" fill="none" stroke="${accent}" stroke-width="3"
+       d="M12 25Q2 15 2 10a10 10 0 0 1 20 0Q22 15 12 25Z M16 10a4 4 0 1 1-8 0a4 4 0 1 1 8 0"/>` +
+    text(480, 372, config.location, 29, muted)
   await save('header', 1280, 420, header)
 
   let log = title('git log --graph')
@@ -211,10 +244,20 @@ ${body}</svg>\n`
   })
   await save('about', 1280, config.about.length * 62 + 97, log)
 
-  function logo(slug, x, y, size) {
+  const logoColors = dark
+    ? {
+        css: '#ac7cdd',
+        opencv: '#8570ff',
+        electron: '#81bcc8',
+        python: '#5298ce',
+        typescript: '#5299e6',
+      }
+    : { react: '#087ea4', android: '#0a8d50', linux: '#392619', javascript: '#392619' }
+  function logo(slug, x, y, size, brand = false) {
     const icon = icons['si' + slug[0].toUpperCase() + slug.slice(1)]
     const path = icon?.path || 'M3 3H21V21H3ZM7 10V17M7 7V7.5M11 10V17M11 13Q17 6 17 13V17'
-    return `<path transform="translate(${x} ${y}) scale(${size / 24})" fill="${icon ? ink : 'none'}" stroke="${icon ? 'none' : ink}" stroke-width="2" d="${path}"/>`
+    const color = brand && icon && icon.hex !== '000000' ? (logoColors[slug] ?? '#' + icon.hex) : ink
+    return `<path transform="translate(${x} ${y}) scale(${size / 24})" fill="${icon ? color : 'none'}" stroke="${icon ? 'none' : ink}" stroke-width="2" d="${path}"/>`
   }
   let stack = title('Tech stack')
   Object.entries(config.stack).forEach(([label, slug], i) => {
@@ -222,14 +265,14 @@ ${body}</svg>\n`
       y = 92 + Math.floor(i / 8) * 152
     stack += anim(
       block(x, y, 136, 136, empty, 14) +
-        logo(slug, x + 41, y + 22, 54) +
+        logo(slug, x + 41, y + 22, 54, true) +
         text(x + 68, y + 112, label, 21, ink, 'middle'),
       i * 95,
       'flip',
     )
   })
   await save('stack', 1280, 92 + Math.ceil(Object.keys(config.stack).length / 8) * 152 + 24, stack)
-  let towers = title('GitHub stats') + text(590, 57, sample ? 'Sample data' : '', 21, muted, 'end')
+  let towers = title('GitHub stats') + text(590, 57, sample ? 'Sample data' : 'Public', 22, muted, 'end')
   const max = Math.max(1, ...Object.values(stats))
   Object.entries(stats).forEach(([label, value], i) => {
     const x = 91 + 112 * i
@@ -352,11 +395,19 @@ ${body}</svg>\n`
     'projects',
     1280,
     94,
-    title('Selected projects') + text(1240, 58, 'github.com/' + config.username, 24, muted, 'end'),
+    title('Selected projects') + text(1240, 58, 'All repositories ↗', 25, accent, 'end'),
   )
   for (const [i, p] of config.projects.entries()) {
+    let icon = ''
+    projectIcons[p.icon]?.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] === '1') icon += square(34 + x * 7, 30 + y * 7, 6, accent)
+      }
+    })
     let project =
-      anim(text(34, 65, p.name, 35) + text(593, 65, '↗', 38, accent, 'end'), 100 * i) +
+      anim(icon, 100 * i, 'shine') +
+      text(icon ? 100 : 34, 65, p.name, 33) +
+      text(593, 65, '↗', 38, accent, 'end') +
       text(34, 121, p.lines[0], 26, muted) +
       text(34, 157, p.lines[1], 26, muted) +
       square(34, 212, 18, colors[p.language] || red) +

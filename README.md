@@ -3,7 +3,21 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="Nov 24, 2026 — Set a daily limit for Shorts in Scrollbound. Nov 24, 2026 — Brought Stockfish into the browser. Aug 19, 2026 — Mapped a finger pinch to a mouse click. Jan 02, 2026 — Joined GitHub"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="Dec 30, 2026 — Built this profile from contribution squares. Nov 24, 2026 — Added a daily Shorts limit to Scrollbound. Nov 24, 2026 — Brought Stockfish into the browser. Aug 19, 2026 — Mapped a finger pinch to a mouse click. Jan 02, 2026 — Joined GitHub"></picture>
+</p>
+
+<p align="center">
+<a href="https://github.com/Aaditya-Magar?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img width="100%" src="profile/cards/projects-light.svg" alt="Selected projects · Browse all repositories"></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Aaditya-Magar/scrollbound"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg"><img width="49%" src="profile/cards/project-0-light.svg" alt="Scrollbound — Count YouTube Shorts on your phone and feel a buzz at your daily cap."></picture></a>
+<a href="https://github.com/Aaditya-Magar/Chess_Analysis_Website"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img width="49%" src="profile/cards/project-1-light.svg" alt="MysteriousChess — Replay a game move by move with Stockfish running in your browser."></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Aaditya-Magar/HandGesture-PC-Control"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img width="49%" src="profile/cards/project-2-light.svg" alt="HandGesture PC Control — Move the cursor with your finger and pinch to click on your PC."></picture></a>
+<a href="https://github.com/Aaditya-Magar/SimpleHabitsTracker"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img width="49%" src="profile/cards/project-3-light.svg" alt="SimpleHabits — Track habits and keep an encrypted journal on your own device."></picture></a>
 </p>
 
 <p align="center">
@@ -17,20 +31,6 @@
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="878 contributions over the past year"></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img width="100%" src="profile/cards/projects-light.svg" alt="Selected projects"></picture>
-</p>
-
-<p align="center">
-<a href="https://github.com/Aaditya-Magar/scrollbound"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg"><img width="49%" src="profile/cards/project-0-light.svg" alt="Scrollbound — Count YouTube Shorts on your phone and feel a buzz at your daily cap."></picture></a>
-<a href="https://github.com/Aaditya-Magar/Chess_Analysis_Website"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img width="49%" src="profile/cards/project-1-light.svg" alt="MysteriousChess — Replay a game move by move with Stockfish running in your browser."></picture></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/Aaditya-Magar/HandGesture-PC-Control"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img width="49%" src="profile/cards/project-2-light.svg" alt="HandGesture PC Control — Move the cursor with your finger and pinch to click on your PC."></picture></a>
-<a href="https://github.com/Aaditya-Magar/SimpleHabitsTracker"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img width="49%" src="profile/cards/project-3-light.svg" alt="SimpleHabits — Track habits and keep an encrypted journal on your own device."></picture></a>
 </p>
 
 <p align="center">

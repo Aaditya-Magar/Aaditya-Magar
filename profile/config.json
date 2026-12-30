@@ -4,7 +4,8 @@
   "role": "Web & Android developer",
   "location": "Karad, India",
   "about": [
-    ["Nov 24, 2026", "Set a daily limit for Shorts in Scrollbound"],
+    ["Dec 30, 2026", "Built this profile from contribution squares"],
+    ["Nov 24, 2026", "Added a daily Shorts limit to Scrollbound"],
     ["Nov 24, 2026", "Brought Stockfish into the browser"],
     ["Aug 19, 2026", "Mapped a finger pinch to a mouse click"],
     ["Jan 02, 2026", "Joined GitHub"]
@@ -30,6 +31,7 @@
   "projects": [
     {
       "name": "Scrollbound",
+      "icon": "play",
       "url": "https://github.com/Aaditya-Magar/scrollbound",
       "lines": ["Count YouTube Shorts on your phone", "and feel a buzz at your daily cap."],
       "language": "Kotlin",
@@ -37,6 +39,7 @@
     },
     {
       "name": "MysteriousChess",
+      "icon": "rook",
       "url": "https://github.com/Aaditya-Magar/Chess_Analysis_Website",
       "lines": ["Replay a game move by move with", "Stockfish running in your browser."],
       "language": "TypeScript",
@@ -44,6 +47,7 @@
     },
     {
       "name": "HandGesture PC Control",
+      "icon": "cursor",
       "url": "https://github.com/Aaditya-Magar/HandGesture-PC-Control",
       "lines": ["Move the cursor with your finger", "and pinch to click on your PC."],
       "language": "Python",
@@ -51,6 +55,7 @@
     },
     {
       "name": "SimpleHabits",
+      "icon": "check",
       "url": "https://github.com/Aaditya-Magar/SimpleHabitsTracker",
       "lines": ["Track habits and keep an encrypted", "journal on your own device."],
       "language": "TypeScript",
