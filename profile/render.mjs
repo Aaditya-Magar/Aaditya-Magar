@@ -449,7 +449,7 @@ ${body}</svg>\n`
       right -= width + 12
     }
     const demo = projectDemo(p.icon, { text, block })
-    await save('project-' + i, 630, demo ? 566 : 278, project + demo)
+    await save('project-' + i, 630, demo ? 626 : 278, project + demo)
   }
 
   for (const [i, label] of Object.keys(config.links).entries()) {
