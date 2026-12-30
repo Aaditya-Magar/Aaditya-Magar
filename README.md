@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+<a href="https://portfolio.adityamagar.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/portfolio-dark.svg"><img width="100%" src="profile/cards/portfolio-light.svg" alt="Visit my portfolio at https://portfolio.adityamagar.com"></picture></a>
+</p>
+
+<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="Dec 30, 2026 — Built this profile from contribution squares. Nov 24, 2026 — Added a daily Shorts limit to Scrollbound. Nov 24, 2026 — Brought Stockfish into the browser. Aug 19, 2026 — Mapped a finger pinch to a mouse click. Jan 02, 2026 — Joined GitHub"></picture>
 </p>
 
@@ -30,7 +34,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="879 contributions over the past year"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="879 contributions over the past year, animated as a snake"></picture>
 </p>
 
 <p align="center">

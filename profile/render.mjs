@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 import subsetFont from 'subset-font'
 import * as icons from 'simple-icons'
+import { projectDemo } from './demos.mjs'
+import { contributionSnake } from './snake.mjs'
 
 const config = JSON.parse(await readFile('profile/config.json'))
 const data = JSON.parse(
@@ -106,6 +108,7 @@ g.noise,g.tiles{opacity:0}
 const cards = []
 const add = (id, alt, width = 100, url = '') => cards.push({ id, alt, width, url })
 add('header', config.name + ' · ' + config.role + ' · ' + config.location)
+add('portfolio', 'Visit my portfolio at ' + config.portfolio, 100, config.portfolio)
 add('about', config.about.map((row) => row.join(' — ')).join('. '))
 add(
   'projects',
@@ -127,7 +130,7 @@ add(
   'Languages by code size in original public repositories: ' + Object.keys(languages).join(', '),
   49,
 )
-add('streak', total + ' contributions over the past year')
+add('streak', total + ' contributions over the past year, animated as a snake')
 Object.entries(config.links).forEach(([label, url], i) => add('link-' + i, label, 23, url))
 add('footer', 'git push origin main — Everything up-to-date')
 
@@ -136,6 +139,21 @@ for (const [theme, [bg, border, ink, muted, empty, low, mid, red, accent]] of Ob
   const text = (x, y, s, size = 26, color = ink, anchor = 'start') =>
     `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}">${escape(s)}</text>`
   const title = (label) => square(40, 37, 20, red) + text(78, 59, label, 34)
+  function terminal(command, y, size) {
+    const width = command.length * size * 0.6
+    return `<style>
+      @media (prefers-reduced-motion:no-preference) {
+        #command {animation:type 12s steps(${command.length}) infinite}
+        #caret {animation:move 12s steps(${command.length}) infinite,blink 1s steps(1) infinite}
+      }
+      @keyframes type {0%,100%{clip-path:inset(0 100% 0 0)}15%,94%{clip-path:inset(0)}}
+      @keyframes move {0%,100%{transform:translateX(-${width}px)}15%,94%{transform:none}}
+      @keyframes blink {50%{opacity:0}}
+    </style>
+    ${text(40, y, '$', size, accent)}
+    <g id="command" style="transform-box:fill-box">${text(78, y, command, size)}</g>
+    <g id="caret">${block(83 + width, y - size * 0.8, size * 0.43, size, accent, 1)}</g>`
+  }
   async function save(id, w, h, body) {
     const alt = cards.find((card) => card.id === id).alt
     const chars = [...body.matchAll(/<text [^>]+>(.*?)<\/text>/g)]
@@ -228,18 +246,25 @@ ${body}</svg>\n`
     text(480, 372, config.location, 29, muted)
   await save('header', 1280, 420, header)
 
-  let log = title('git log --graph')
+  await save(
+    'portfolio',
+    1280,
+    96,
+    terminal('open ' + config.portfolio, 59, 31) + text(1240, 59, 'Portfolio ↗', 28, accent, 'end'),
+  )
+  let log = terminal('git log --graph', 59, 34)
   config.about.forEach(([date, message], i) => {
     const y = 121 + i * 62
     const hash = createHash('sha1').update(message).digest('hex').slice(0, 7)
-    if (i) log += anim(block(51, y - 62, 5, 60, mid), i * 350 - 180)
+    const delay = 450 + i * 260
+    if (i) log += anim(block(51, y - 62, 5, 60, mid), delay - 150)
     log += anim(
       square(41, y - 20, 25, i ? red : accent) +
         text(90, y, hash, 26, accent) +
         text(232, y, message, 28) +
         text(1240, y, date, 24, muted, 'end') +
         (i ? '' : text(1240, 57, '(HEAD -> main)', 25, accent, 'end')),
-      i * 350,
+      delay,
     )
   })
   await save('about', 1280, config.about.length * 62 + 97, log)
@@ -348,6 +373,7 @@ ${body}</svg>\n`
     text(1240, 57, sample ? 'Sample data' : 'Last 12 months', 24, muted, 'end')
   const dayOffset = new Date(days[0].date).getUTCDay()
   const step = 16
+  const snake = contributionSnake(days, dayOffset, step, { ink, bg, accent })
   days.forEach(({ date, contributionCount: n }, i) => {
     const col = Math.floor((i + dayOffset) / 7),
       row = (i + dayOffset) % 7
@@ -356,14 +382,13 @@ ${body}</svg>\n`
     if (date.endsWith('-01') && col > 0 && col < 51)
       calendar += text(x, 122, format(i).split(' ')[0], 19, muted)
     const shade = n === 0 ? empty : n < 3 ? low : n < 6 ? mid : red
-    calendar += anim(square(x, y, step - 3, shade), col * 15 + row * 30)
-    if (i >= first && i <= end)
-      calendar += anim(
-        square(x, y, step - 3, accent),
-        1100 + (i - first) * Math.min(90, 1500 / longest),
-        'shine',
-      )
+    calendar += square(x, y, step - 3, empty)
+    if (n) {
+      const cell = square(x, y, step - 3, i >= first && i <= end ? accent : shade)
+      calendar += snake.cell(i, cell)
+    }
   })
+  calendar += snake.body
   calendar +=
     text(40, 316, total + ' contributions', 31) +
     text(
@@ -423,7 +448,8 @@ ${body}</svg>\n`
       )
       right -= width + 12
     }
-    await save('project-' + i, 630, 278, project)
+    const demo = projectDemo(p.icon, { text, block })
+    await save('project-' + i, 630, demo ? 566 : 278, project + demo)
   }
 
   for (const [i, label] of Object.keys(config.links).entries()) {
@@ -433,13 +459,13 @@ ${body}</svg>\n`
       'link-' + i,
       300,
       102,
-      anim(logo(slug, left, 32, 38) + text(left + 56, 61, label, 30), i * 120, 'flip'),
+      anim(logo(slug, left, 32, 38), i * 120, 'flip') + text(left + 56, 61, label, 30),
     )
   }
-  let footer = text(40, 58, '$', 29, accent) + text(76, 58, 'git push origin main', 29)
+  let footer = terminal('git push origin main', 58, 29)
   for (let i = 0; i < 48; i++)
-    footer += square(41 + i * 25, 90, 20, empty) + anim(square(41 + i * 25, 90, 20, red), i * 32)
-  footer += anim(text(1240, 57, 'Everything up-to-date', 27, muted, 'end'), 1550)
+    footer += square(41 + i * 25, 90, 20, empty) + anim(square(41 + i * 25, 90, 20, red), 1800 + i * 32)
+  footer += anim(text(1240, 57, 'Everything up-to-date', 27, muted, 'end'), 3350)
   await save('footer', 1280, 148, footer)
 }
 
